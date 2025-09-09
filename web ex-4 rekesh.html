@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Makeup Artist Portfolio</title>
+  <style>
+    :root {
+      --primary: #ff6699;
+      --primary-dark: #e05585;
+      --dark: #333;
+      --light-bg: #fff0f5;
+      --text: #333;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    body {
+      background: linear-gradient(to right, var(--light-bg), #ffe6f0);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(51, 51, 51, 0.9);
+      padding: 15px 30px;
+      color: #fff;
+      position: sticky;
+      top: 0;
+    }
+    .navbar a, .navbar button {
+      color: #fff;
+      text-decoration: none;
+      background: none;
+      border: none;
+      margin-left: 20px;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .navbar a:hover, .navbar button:hover {
+      color: var(--primary);
+    }
+    /* Hero */
+    .hero {
+      background: url('https://i.ibb.co/k38MvK6/makeup-bg.jpg') center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      padding: 120px 20px;
+    }
+    .hero h1 { font-size: 45px; text-shadow: 2px 2px 8px rgba(0,0,0,0.6); }
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      margin-top: 20px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    /* Section */
+    section { padding: 70px 20px; text-align: center; }
+    section h2 { margin-bottom: 20px; font-size: 28px; color: var(--dark); }
+    .flex { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 30px; }
+    /* Cards */
+    .card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      flex: 1; min-width: 220px; max-width: 280px;
+      transition: transform 0.3s;
+    }
+    .card:hover { transform: translateY(-8px); }
+    .card h3 { color: var(--primary); margin-bottom: 10px; }
+    /* Testimonials */
+    .testimonial {
+      max-width: 600px; margin: 20px auto;
+      font-style: italic; color: #444;
+      border-left: 5px solid var(--primary); padding-left: 15px;
+    }
+    /* Footer */
+    footer { background: var(--dark); color: #fff; text-align: center; padding: 15px; }
+    /* Login */
+    .login-popup {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.6);
+      justify-content: center; align-items: center;
+    }
+    .login-box {
+      background: #fff; padding: 30px; border-radius: 10px; width: 300px; text-align: center;
+      position: relative;
+    }
+    .login-box input {
+      width: 100%; padding: 10px; margin: 10px 0;
+      border: 1px solid #ccc; border-radius: 5px;
+    }
+    .login-box button {
+      background: var(--primary); border: none; padding: 10px; width: 100%;
+      color: #fff; border-radius: 5px; cursor: pointer;
+    }
+    .login-box button:hover { background: var(--primary-dark); }
+    .close { position: absolute; top: 10px; right: 15px; font-size: 20px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">MakeupArtistry</div>
+    <div>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+      <button onclick="toggleLogin(true)">Login</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <h1>Enhancing Your Beauty with Professional Makeup</h1>
+    <p>Bringing out the best version of you for every occasion.</p>
+    <a href="#portfolio" class="btn">View Portfolio</a>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I’m a professional makeup artist specializing in bridal, fashion, and event makeup. 
+    My mission is to highlight natural beauty and boost confidence with elegant artistry.</p>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <h2>Services</h2>
+    <div class="flex">
+      <div class="card"><h3>Bridal Makeup</h3><p>Flawless looks for your wedding day.</p></div>
+      <div class="card"><h3>Fashion Makeup</h3><p>Glamorous styles for shoots & runway.</p></div>
+      <div class="card"><h3>Event Makeup</h3><p>Perfect for parties & special events.</p></div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio">
+    <h2>Portfolio</h2>
+    <div class="flex">
+      <div class="card">Bridal Makeup</div>
+      <div class="card">Fashion Makeup</div>
+      <div class="card">Event Makeup</div>
+      <div class="card">Creative Looks</div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials">
+    <h2>Testimonials</h2>
+    <div class="testimonial">"He made me look stunning on my wedding day." – Priya</div>
+    <div class="testimonial">"Amazing fashion shoot looks! Very professional." – Raj</div>
+    <div class="testimonial">"My party makeup was flawless. Lots of compliments!" – Palani</div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email: makeupartist@example.com</p>
+    <p>Phone: +91 98765 43210</p>
+    <p>Location: Covai, India</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>&copy; 2025 MakeupArtistry. All Rights Reserved.</footer>
+
+  <!-- Login Popup -->
+  <div id="loginForm" class="login-popup">
+    <div class="login-box">
+      <span class="close" onclick="toggleLogin(false)">&times;</span>
+      <h2>Login</h2>
+      <input type="text" placeholder="Username" id="username" required>
+      <input type="password" placeholder="Password" id="password" required>
+      <button onclick="login()">Login</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleLogin(show) {
+      document.getElementById("loginForm").style.display = show ? "flex" : "none";
+    }
+    function login() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+      if (user === "admin" && pass === "1234") {
+        alert("Login successful! Welcome " + user);
+        toggleLogin(false);
+      } else {
+        alert("Invalid credentials. Try again.");
+      }
+    }
+    window.onclick = e => { if (e.target.id === "loginForm") toggleLogin(false); }
+  </script>
+</body>
+</html>
